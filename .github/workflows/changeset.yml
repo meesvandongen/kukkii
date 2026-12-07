@@ -41,8 +41,6 @@ jobs:
         with:
           # This expects you to have a script called release which does a build
           # for your packages and calls changeset publish
-          publish: pnpm run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Publishing authenticates through the trusted publisher configured on
           # npmjs.com (this repository + changeset.yml); provenance is automatic.
+          publish-script: pnpm run release
